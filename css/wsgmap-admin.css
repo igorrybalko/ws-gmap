@@ -1,0 +1,16 @@
+.wsgm-field-lat-wr {
+    width: 20%;
+}
+
+.wsgm-field {
+    margin-bottom: 8px;
+    display: flex;
+}
+
+.wsgm-field-textarea {
+    width: 50%;
+}
+
+.wsgm-field-desc {
+    width: 100%;
+}
