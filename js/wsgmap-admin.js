@@ -13,10 +13,24 @@
 
         const newField = `<div class="wsgm-field">
         <div class="wsgm-field-input">
-        <input class="wsgm-field-lat" type="number" name="${fieldName}[${index}][lat]" value="" placeholder="Latitude" />
+        <input class="wsgm-field-lat" 
+        type="number" 
+        step="0.000001"
+        min="-90"
+        max="90"
+        name="${fieldName}[${index}][lat]" 
+        value="" 
+        placeholder="Latitude" />
         </div>
         <div class="wsgm-field-input">
-        <input class="wsgm-field-lng" type="number" name="${fieldName}[${index}][lng]" value="" placeholder="Longitude" />
+        <input class="wsgm-field-lng" 
+        type="number" 
+        step="0.000001"
+        min="-180"
+        max="180"
+        name="${fieldName}[${index}][lng]" 
+        value="" 
+        placeholder="Longitude" />
         </div>
         <div class="wsgm-field-textarea">
         <textarea class="wsgm-field-desc" name="${fieldName}[${index}][desc]" value="" placeholder="Description"></textarea>

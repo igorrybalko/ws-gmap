@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: WS GMaps
-Plugin URI: https://webstep.top
+Plugin URI: https://webstep.top/cms/wordpress-classic-widget-google-maps/
 Description: Classic widget Google maps
 Version: 0.1.0
 Author: Ihor Rybalko
@@ -14,11 +14,12 @@ class WsGmap extends WP_Widget
 {
     public function __construct() {
         parent::__construct("ws_gmap", "ws-gmap",
-            ["description" => "Google maps"]);
+            ["description" => "Classic widget Google maps"]);
     }
 
     public function form($instance) {
 
+        $title = '';
         $zoom = 14;
         $height = 300;
         $key = '';
@@ -79,6 +80,9 @@ class WsGmap extends WP_Widget
                     <div class="wsgm-field">
                         <div class="wsgm-field-input">
                             <input type="number" 
+                            step="0.000001"
+                            min="-90"
+                            max="90"
                             class="wsgm-field-lat"
                             name="<?php echo $this->get_field_name('fields') . "[$index][lat]"; ?>" 
                             value="<?php echo esc_attr($field['lat']); ?>" 
@@ -87,6 +91,9 @@ class WsGmap extends WP_Widget
                         
                         <div class="wsgm-field-input">
                             <input type="number" 
+                            step="0.000001"
+                            min="-180"
+                            max="180"
                             class="wsgm-field-lng"
                             name="<?php echo $this->get_field_name('fields') . "[$index][lng]"; ?>" 
                             value="<?php echo esc_attr($field['lng']); ?>" 
