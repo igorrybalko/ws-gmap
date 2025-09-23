@@ -1,16 +1,24 @@
-.wsgm-field-lat-wr {
-    width: 20%;
+.wsgm-field-input {
+    width: 49%;
+    margin-bottom: 4px;
 }
 
 .wsgm-field {
-    margin-bottom: 8px;
+    margin-bottom: 10px;
     display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
 }
 
 .wsgm-field-textarea {
-    width: 50%;
+    width: 80%;
 }
 
+.wsgm-field-input input,
 .wsgm-field-desc {
     width: 100%;
+}
+
+.wsgm-remove-field {
+    height: 35px;
 }

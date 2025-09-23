@@ -5,30 +5,16 @@ Plugin URI: https://webstep.top
 Description: Classic widget Google maps
 Version: 0.1.0
 Author: Ihor Rybalko
-Author URI: https://webstep.top/
-*/
-
-/*  Copyright 2025  Ihor Rybalko  (email : igorryb@proton.me)
-
-    This program is free software; you can redistribute it and/or modify
-    it under the terms of the GNU General Public License, version 2, as
-    published by the Free Software Foundation.
-
-    This program is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
-
-    You should have received a copy of the GNU General Public License
-    along with this program; if not, write to the Free Software
-    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
+Author URI: https://stringutils.online
+License: GPL3
+License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 */
 
 class WsGmap extends WP_Widget
 {
     public function __construct() {
         parent::__construct("ws_gmap", "ws-gmap",
-            array("description" => "Google maps"));
+            ["description" => "Google maps"]);
     }
 
     public function form($instance) {
@@ -40,7 +26,7 @@ class WsGmap extends WP_Widget
         $latCenter = '';
         $lngCenter = '';
 
-        $fields = !empty($instance['fields']) ? $instance['fields'] : array(array('lat' => '', 'lng' => '', 'desc' => ''));
+        $fields = !empty($instance['fields']) ? $instance['fields'] : [['lat' => '', 'lng' => '', 'desc' => '']];
 
         foreach($instance as $k => $v){
             if($v){
@@ -136,11 +122,11 @@ class WsGmap extends WP_Widget
         $values['fields'] = [];
         if (!empty($newInstance['fields']) && is_array($newInstance['fields'])) {
             foreach ($newInstance['fields'] as $field) {
-                $values['fields'][] = array(
+                $values['fields'][] = [
                     'lat' => (float)sanitize_text_field($field['lat']),
                     'lng' => (float)sanitize_text_field($field['lng']),
                     'desc' => $field['desc'],
-                );
+                ];
             }
         }
 

@@ -1,10 +1,9 @@
-
 (($) => {
-    console.log('test1');
-
    const $body = $('body');
 
-   $body.on('click', '.wsgm-add-field', function(){
+   $body.on('click', '.wsgm-add-field', function(ev){
+        ev.preventDefault();
+
         const $curFields = $(this).parent();
         
         const $fieldGroup = $curFields.find('.wsgm-field-group');
@@ -12,7 +11,7 @@
 
         const index = $fieldGroup.find('.wsgm-field').length;
 
-        const newField = `<p class="wsgm-field" style="display: flex">
+        const newField = `<div class="wsgm-field">
         <div class="wsgm-field-input">
         <input class="wsgm-field-lat" type="number" name="${fieldName}[${index}][lat]" value="" placeholder="Latitude" />
         </div>
@@ -21,9 +20,9 @@
         </div>
         <div class="wsgm-field-textarea">
         <textarea class="wsgm-field-desc" name="${fieldName}[${index}][desc]" value="" placeholder="Description"></textarea>
-        <div>
+        </div>
         <button class="wsgm-remove-field">Remove</button>
-        </p>`;
+        </div>`;
         $fieldGroup.append(newField);
     });
 
@@ -40,8 +39,6 @@
         });
 
         $fieldGroup.trigger('change');
-
     });
 
-  
 })(jQuery);
