@@ -3,12 +3,16 @@
 Plugin Name: WS GMaps
 Plugin URI: https://webstep.top/cms/wordpress-classic-widget-google-maps/
 Description: Classic widget Google maps
-Version: 0.1.0
+Version: 0.1.1
 Author: Ihor Rybalko
 Author URI: https://stringutils.online
 License: GPL3
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 */
+
+class PluginConfig {
+    public static $version = '0.1.1'; 
+}
 
 class WsGmap extends WP_Widget
 {
@@ -202,12 +206,12 @@ add_action('admin_enqueue_scripts', function($hook) {
     
     if ($hook === 'widgets.php' || $hook === 'customize.php') {
 
-        wp_enqueue_script('wsgmap-admin-script', plugin_dir_url(__FILE__) . 'js/wsgmap-admin.js', array('jquery'), null, true);
+        wp_enqueue_script('wsgmap-admin-script', plugin_dir_url(__FILE__) . 'js/wsgmap-admin.js', ['jquery'], PluginConfig::$version, true);
         wp_enqueue_style(
             'wsgmap-admin-style',
             plugins_url('css/wsgmap-admin.css', __FILE__),
-            array(),
-            '1.0.0'
+            [],
+            PluginConfig::$version
         );
     }
 });
@@ -215,6 +219,6 @@ add_action('admin_enqueue_scripts', function($hook) {
 
 function wsgmap_scripts_method() {
     
-    wp_enqueue_script('wsgmap_front_script', plugin_dir_url(__FILE__) . 'js/wsgmap-script.js');
+    wp_enqueue_script('wsgmap_front_script', plugin_dir_url(__FILE__) . 'js/wsgmap-script.js', ['jquery', 'wsgmap_api_script'], PluginConfig::$version, true);
 }
 add_action('wp_enqueue_scripts', 'wsgmap_scripts_method');
