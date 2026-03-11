@@ -3,7 +3,7 @@
 Plugin Name: WS GMaps
 Plugin URI: https://webstep.top/cms/wordpress-classic-widget-google-maps/
 Description: Classic widget Google maps
-Version: 0.1.4
+Version: 0.1.5
 Author: Ihor Rybalko
 Author URI: https://stringutils.online
 License: GPL3
@@ -11,7 +11,7 @@ License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 */
 
 class WgPluginConfig {
-    public static $version = '0.1.4'; 
+    public static $version = '0.1.5'; 
 }
 
 class WsGmap extends WP_Widget
