@@ -3,7 +3,7 @@
 Plugin Name: WS GMaps
 Plugin URI: https://webstep.top/cms/wordpress-classic-widget-google-maps/
 Description: Classic widget Google maps
-Version: 0.1.5
+Version: 0.1.6
 Author: Ihor Rybalko
 Author URI: https://stringutils.online
 License: GPL3
@@ -11,7 +11,7 @@ License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 */
 
 class WgPluginConfig {
-    public static $version = '0.1.5'; 
+    public static $version = '0.1.6'; 
 }
 
 class WsGmap extends WP_Widget
@@ -54,7 +54,7 @@ class WsGmap extends WP_Widget
         $zoomFieldId = $this->get_field_id("zoom");
         $zoomFieldName = $this->get_field_name("zoom");
         echo '<p><label for="' . $zoomFieldId . '">Zoom:</label><br>';
-        echo '<input id="' . $zoomFieldId . '" type="number" name="' .
+        echo '<input id="' . $zoomFieldId . '" type="number" step="0.01" name="' .
             $zoomFieldName . '" value="' . $zoom . '"></p>';
 
         $heightFieldId = $this->get_field_id("height");
@@ -66,13 +66,19 @@ class WsGmap extends WP_Widget
         $latCenterFieldId = $this->get_field_id("latCenter");
         $latCenterFieldName = $this->get_field_name("latCenter");
         echo '<p><label for="' . $latCenterFieldId . '">Lat Center:</label><br>';
-        echo '<input id="' . $latCenterFieldId . '" type="number" placeholder="Latitude" name="' .
+        echo '<input id="' . $latCenterFieldId . '" type="number" step="0.000001"
+        min="-90"
+        max="90" 
+        placeholder="Latitude" name="' .
             $latCenterFieldName . '" value="' . $latCenter . '"></p>';
 
         $lngCenterFieldId = $this->get_field_id("lngCenter");
         $lngCenterFieldName = $this->get_field_name("lngCenter");
         echo '<p><label for="' . $lngCenterFieldId . '">Lng Center:</label><br>';
-        echo '<input id="' . $lngCenterFieldId . '" type="number" placeholder="Longitude" name="' .
+        echo '<input id="' . $lngCenterFieldId . '" type="number" step="0.000001"
+        min="-180"
+        max="180" 
+        placeholder="Longitude" name="' .
             $lngCenterFieldName . '" value="' . $lngCenter . '"></p>';
 
        ?>
@@ -123,19 +129,19 @@ class WsGmap extends WP_Widget
     public function update($newInstance, $oldInstance) {
         $values = [];
         $values["title"] = htmlentities($newInstance["title"]);
-        $values["zoom"] = abs(intval($newInstance["zoom"]));
+        $values["zoom"] = $newInstance["zoom"];
         $values["key"] = htmlentities($newInstance["key"]);
         $values["height"] = abs(intval($newInstance["height"]));
-        $values["latCenter"] = (float)sanitize_text_field($newInstance["latCenter"]);
-        $values["lngCenter"] = (float)sanitize_text_field($newInstance["lngCenter"]);
+        $values["latCenter"] = sanitize_text_field($newInstance["latCenter"]);
+        $values["lngCenter"] = sanitize_text_field($newInstance["lngCenter"]);
  
         
         $values['fields'] = [];
         if (!empty($newInstance['fields']) && is_array($newInstance['fields'])) {
             foreach ($newInstance['fields'] as $field) {
                 $values['fields'][] = [
-                    'lat' => (float)sanitize_text_field($field['lat']),
-                    'lng' => (float)sanitize_text_field($field['lng']),
+                    'lat' => sanitize_text_field($field['lat']),
+                    'lng' => sanitize_text_field($field['lng']),
                     'desc' => $field['desc'],
                 ];
             }
